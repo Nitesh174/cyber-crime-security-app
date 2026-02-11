@@ -1,0 +1,64 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Signup</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <div class="signup-layout">
+
+        <!-- LEFT IMAGE SECTION -->
+        <div class="signup-left"></div>
+
+        <!-- RIGHT FORM SECTION -->
+        <div class="signup-right">
+
+            <h2>Sign Up</h2>
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <div class="alert {{ message.tags }}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+
+            <form method="POST">
+
+                {% csrf_token %}
+                <hr>
+
+                <button type="button"
+                    style="padding:10px 20px; background:#4285F4; color:white; border:none; border-radius:5px;">
+                    Sign up with Google
+                </button>
+                </a>
+
+                <input type="text" placeholder="Username" name="username" required>
+                <input type="email" placeholder="Email address" name="email" required>
+                <input type="text" placeholder="Mobile Number" name="mobile" required>
+                <input type="password" placeholder="Password" name="password" required>
+
+                <button type="submit">Sign Up</button>
+            </form>
+
+            <p class="login-link">
+                Already have an account?
+                <a href="/login/">Sign in →</a>
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

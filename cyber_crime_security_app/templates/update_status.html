@@ -1,0 +1,12 @@
+<h3>Update Status: {{ complaint.complaint_id }}</h3>
+
+<form method="post">
+    {% csrf_token %}
+    <select name="status">
+        <option>Pending</option>
+        <option>In Progress</option>
+        <option>Resolved</option>
+    </select>
+    <br><br>
+    <button type="submit">Update</button>
+</form>

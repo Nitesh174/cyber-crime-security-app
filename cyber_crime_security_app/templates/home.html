@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cyber Crime Security App</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+
+<body>
+
+    <!-- ===== Navbar ===== -->
+    <nav class="navbar">
+        <div class="nav-container"></div>
+
+        <div class="logo">
+            <span class="badge">🔐</span>
+            Cyber Crime Security Portal
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="{% url 'home' %}" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li class="divider"></li>
+            <li><a href="{% url 'login' %}">Login</a></li>
+            <li><a href="{% url 'signup' %}" class="nav-btn">Signup</a></li>
+        </ul>
+
+        </div>
+    </nav>
+
+    <!-- ===== Hero Section ===== -->
+    <div class="hero">
+        <div class="overlay"></div>
+
+        <div class="content">
+            <h1>Cyber Crime Security Portal</h1>
+            <p>
+                Official portal for reporting and monitoring cyber crime incidents.
+                Ensuring digital safety, transparency, and swift action.
+            </p>
+
+            <div class="buttons">
+                <a href="{% url 'track_complaint' %}">Track Complaint</a>
+
+                <a href="{% url 'login' %}" class="btn btn-login">Login</a>
+                <a href="{% url 'signup' %}" class="btn btn-signup">Signup</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== About Section ===== -->
+    <section id="about" class="info-section">
+        <h2>About Cyber Crime Security Portal</h2>
+        <p>
+            This portal is designed to provide citizens with a secure platform
+            to report cyber crime incidents and track complaint status.
+            Our mission is to promote digital safety and awareness.
+        </p>
+    </section>
+
+    <!-- ===== Contact Section ===== -->
+    <section id="contact" class="info-section">
+        <h2>Contact Us</h2>
+        <p>
+            For assistance and cyber crime related queries:<br>
+            📧 support@cybercrime.gov.in<br>
+            📞 Helpline: 1930
+        </p>
+    </section>
+
+</body>
+
+</html>

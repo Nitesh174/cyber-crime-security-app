@@ -1,0 +1,160 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 95%;
+            margin: 40px auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #0a3d62;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #0a3d62;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        select {
+            padding: 5px;
+        }
+
+        button {
+            padding: 6px 12px;
+            background: #0a3d62;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background: #063251;
+        }
+
+        .status-pending {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .status-progress {
+            color: blue;
+            font-weight: bold;
+        }
+
+        .status-resolved {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>🛡️ Cyber Crime Admin Dashboard</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Complaint ID</th>
+                    <th>User</th>
+                    <th>Subject</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Update Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for c in complaints %}
+                <tr>
+                    <td>{{ c.complaint_id }}</td>
+                    <td>{{ c.user.username }}</td>
+                    <td>{{ c.subject }}</td>
+                    <td style="text-align:left;">
+                        {{ c.description|truncatewords:12 }}
+                    </td>
+
+                    <td class="
+                        {% if c.status == 'Pending' %}
+                            status-pending
+                        {% elif c.status == 'In Progress' %}
+                            status-progress
+                        {% else %}
+                            status-resolved
+                        {% endif %}
+                    ">
+                        {{ c.status }}
+                    </td>
+
+                    <td>
+                        <form method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="complaint_id" value="{{ c.id }}">
+
+                            <select name="status">
+                                <option value="Pending" {% if c.status=='Pending' %}selected{% endif %}>
+                                    Pending
+                                </option>
+                                <option value="In Progress" {% if c.status=='In Progress' %}selected{% endif %}>
+                                    In Progress
+                                </option>
+                                <option value="Resolved" {% if c.status=='Resolved' %}selected{% endif %}>
+                                    Resolved
+                                </option>
+                            </select>
+
+                            <button type="submit">Update</button>
+                        </form>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="6">No complaints found</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+
+</html>

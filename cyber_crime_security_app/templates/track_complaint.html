@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Track Complaint | Cyber Crime Portal</title>
+</head>
+
+<body>
+
+    <h2>🔍 Track Your Complaint</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="complaint_id" placeholder="Enter Complaint ID" required>
+        <button type="submit">Track</button>
+    </form>
+
+    {% if complaint %}
+    <hr>
+    <p><strong>Complaint ID:</strong> {{ complaint.complaint_id }}</p>
+    <p><strong>Crime Type:</strong> {{ complaint.crime_type }}</p>
+    <p><strong>Status:</strong> {{ complaint.status }}</p>
+    <p><strong>Date:</strong> {{ complaint.created_at }}</p>
+    {% endif %}
+
+</body>
+
+</html>

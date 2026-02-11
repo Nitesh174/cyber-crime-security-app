@@ -1,0 +1,149 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 🌌 DARK CYBER BACKGROUND */
+body {
+    height: 100vh;
+
+    background-image:
+        linear-gradient(
+            rgba(2, 6, 23, 0.6),
+            rgba(2, 6, 23, 0.85)
+        ),
+        url("../images/s.webp");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #ffffff;
+}
+
+/* 🔲 CENTER WRAPPER */
+.page-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 🧾 DARK LOGIN CARD */
+.auth-card {
+    width: 420px;
+    padding: 36px;
+    border-radius: 16px;
+
+    background: rgba(15, 23, 42, 0.94);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+}
+
+/* 🧠 TITLE */
+.auth-card h2 {
+    text-align: center;
+    color: #f8fafc;
+    margin-bottom: 6px;
+}
+
+/* SUB TITLE */
+.auth-card p {
+    text-align: center;
+    font-size: 14px;
+    color: #94a3b8;
+    margin-bottom: 24px;
+}
+
+/* 📦 FORM GROUP */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #cbd5f5;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background: #020617;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.form-group input::placeholder {
+    color: #64748b;
+}
+
+.form-group input:focus {
+    border-color: #38bdf8;
+    outline: none;
+}
+
+/* 🔘 LOGIN BUTTON */
+.auth-card button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 14px;
+
+    background: linear-gradient(to right, #6366f1, #38bdf8);
+    border: none;
+    border-radius: 10px;
+
+    color: #fff;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.auth-card button:hover {
+    opacity: 0.9;
+}
+
+/* 🔗 LINKS */
+.switch-link {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+.switch-link a {
+    color: #38bdf8;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.switch-link a:hover {
+    text-decoration: underline;
+}
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    margin: 12px 0 20px;
+    color: #cbd5f5;
+}
+
+.options a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+.options input {
+    margin-right: 6px;
+}

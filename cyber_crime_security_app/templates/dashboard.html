@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard | Cyber Crime Portal</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">Cyber Crime Portal</div>
+        <div class="user">
+            Welcome, {{ request.user.username }}
+            <a href="{% url 'logout' %}">Logout</a>
+        </div>
+    </header>
+
+    <section class="dashboard">
+        <h2>User Dashboard</h2>
+
+        <div class="dash-cards">
+            <a href="{% url 'complaint' %}" class="dash-card">
+                <h3>Report Cyber Crime</h3>
+                <p>File a new cyber crime complaint</p>
+            </a>
+
+            <div class="dash-card">
+                <h3>My Complaints</h3>
+                <p>View all submitted complaints</p>
+            </div>
+
+            <div class="dash-card">
+                <h3>Track Complaint</h3>
+                <p>Check status of your complaint</p>
+            </div>
+        </div>
+    </section>
+
+</body>
+
+</html>

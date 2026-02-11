@@ -1,0 +1,208 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+}
+
+
+/* ===== Navbar ===== */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: linear-gradient(90deg, #020824, #03165c);
+    padding: 14px 50px;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.badge {
+    margin-right: 8px;
+    font-size: 1.2rem;
+}
+.hero {
+    padding-top: 80px;
+    height: 100vh;
+    background: url("../images/bg.jpg") no-repeat center center/cover;
+    position: relative;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #ffffff;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links li {
+    margin-left: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #00c6ff;
+}
+
+.nav-btn {
+    padding: 6px 18px;
+    border-radius: 20px;
+    background: #00c6ff;
+    color: #000 !important;
+    font-weight: 500;
+}
+
+.nav-btn:hover {
+    background: #ffffff;
+}
+
+
+
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        rgba(5, 20, 60, 0.85),
+        rgba(5, 20, 60, 0.95)
+    );
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    padding: 20px;
+}
+
+.content h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.content p {
+    max-width: 650px;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    opacity: 0.9;
+}
+
+.buttons {
+    margin-top: 30px;
+}
+
+.btn {
+    text-decoration: none;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-size: 1rem;
+    margin: 0 10px;
+    transition: 0.3s ease;
+     box-shadow: 0 8px 20px rgba(0, 198, 255, 0.25);
+}
+
+.btn-login {
+    background: transparent;
+    border: 2px solid #00c6ff;
+    color: #00c6ff;
+}
+
+.btn-login:hover {
+    background: #00c6ff;
+    color: #000;
+}
+
+.btn-signup {
+    background: #00c6ff;
+    color: #000;
+}
+
+.btn-signup:hover {
+    background: #fff;
+    color: #000;
+}
+/* ===== Navigation Links ===== */
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links li {
+    margin-left: 22px;
+}
+
+.nav-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #00c6ff;
+}
+
+.nav-links .active {
+    color: #00c6ff;
+    border-bottom: 2px solid #00c6ff;
+    padding-bottom: 4px;
+}
+
+/* Divider line */
+.divider {
+    width: 1px;
+    height: 20px;
+    background: rgba(255,255,255,0.3);
+    margin: 0 10px;
+}
+/* ===== Info Sections ===== */
+
+.info-section {
+    padding: 100px 15%;
+    background: #f4f7fb;
+    text-align: center;
+}
+
+.info-section h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #03165c;
+}
+
+.info-section p {
+    font-size: 1rem;
+    color: #333;
+    line-height: 1.7;
+}
